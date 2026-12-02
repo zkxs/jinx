@@ -53,8 +53,8 @@ Check this with `cargo tree --invert libsqlite3-sys`.
 
 There is no documentation on which versions of libsqlite3-sys correspond to which versions of sqlite.
 The only way to find this is to examine `/sqlite3/bindgen_bundled_version.rs` in some version of
-libsqlite3-sys and look at the `SQLITE_VERSION` const. For example, for libsqlite3-sys 0.35.0:
-https://crates.io/crates/libsqlite3-sys/0.35.0/code/sqlite3/bindgen_bundled_version.rs
+libsqlite3-sys and look at the `SQLITE_VERSION` const. For example, for libsqlite3-sys 0.40.0:
+https://crates.io/crates/libsqlite3-sys/0.40.0/code/sqlite3/bindgen_bundled_version.rs
 
 I have manually collected the mapping for selected versions:
 
@@ -69,6 +69,7 @@ I have manually collected the mapping for selected versions:
 | 0.38.2         | 3.53.2 |
 | 0.39.0         | 3.54.0 |
 | 0.39.1         | 3.54.1 |
+| 0.40.0         | 3.54.1 |
 
 Relevant pages with information on sqlite versions:
 - https://sqlite.org/changes.html
@@ -80,9 +81,9 @@ To patch jinx for sqlite bugs:
 2. `git checkout main`
 3. `git pull`
 4. `git push origin`
-5. `git branch libsqlite3-0.39-3.54`
-6. `git checkout libsqlite3-0.39-3.54`
-7. Update Cargo.toml to reference libsqlite3 0.39 (there may be multiple references!)
+5. `git branch libsqlite3-0.40-3.54`
+6. `git checkout libsqlite3-0.40-3.54`
+7. Update Cargo.toml to reference libsqlite3 0.40 (there may be multiple references!)
 8. `cargo test -p sqlx-sqlite --features bundled,deserialize,load-extension,unlock-notify`
 9. `cargo test -p sqlx --lib --features macros,sqlite,runtime-tokio`
 10. `git push`

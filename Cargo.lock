@@ -897,9 +897,9 @@ checksum = "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
 
 [[package]]
 name = "hashbrown"
-version = "0.16.1"
+version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
+checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
 dependencies = [
  "allocator-api2",
  "equivalent",
@@ -907,18 +907,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "hashbrown"
-version = "0.17.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
-
-[[package]]
 name = "hashlink"
-version = "0.11.1"
+version = "0.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "824e001ac4f3012dd16a264bec811403a67ca9deb6c102fc5049b32c4574b35f"
+checksum = "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb"
 dependencies = [
- "hashbrown 0.16.1",
+ "hashbrown 0.17.2",
 ]
 
 [[package]]
@@ -1346,9 +1340,9 @@ dependencies = [
 
 [[package]]
 name = "libsqlite3-sys"
-version = "0.39.1"
+version = "0.40.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "14a5f01b87b92705d07b433c06f96cbc764637d81a0bffb5734ce17cf0f9a2b3"
+checksum = "b06e69070b7e12262b0cd90832f0a7396f142a2b330181255562decf9f0c6215"
 dependencies = [
  "cc",
  "pkg-config",
@@ -2203,8 +2197,8 @@ dependencies = [
 
 [[package]]
 name = "sqlx"
-version = "0.9.0"
-source = "git+https://github.com/zkxs/sqlx.git?branch=libsqlite3-0.39-3.54#ae659a0ca4e5e6708e589abc216f734deddb8e29"
+version = "0.9.1"
+source = "git+https://github.com/zkxs/sqlx.git?branch=libsqlite3-0.40-3.54#af2b683a30e0612656f3ccbf04aa05851586202d"
 dependencies = [
  "sqlx-core",
  "sqlx-macros",
@@ -2215,8 +2209,8 @@ dependencies = [
 
 [[package]]
 name = "sqlx-core"
-version = "0.9.0"
-source = "git+https://github.com/zkxs/sqlx.git?branch=libsqlite3-0.39-3.54#ae659a0ca4e5e6708e589abc216f734deddb8e29"
+version = "0.9.1"
+source = "git+https://github.com/zkxs/sqlx.git?branch=libsqlite3-0.40-3.54#af2b683a30e0612656f3ccbf04aa05851586202d"
 dependencies = [
  "base64 0.22.1",
  "bytes",
@@ -2229,7 +2223,7 @@ dependencies = [
  "futures-intrusive",
  "futures-io",
  "futures-util",
- "hashbrown 0.16.1",
+ "hashbrown 0.17.2",
  "hashlink",
  "indexmap",
  "log",
@@ -2248,8 +2242,8 @@ dependencies = [
 
 [[package]]
 name = "sqlx-macros"
-version = "0.9.0"
-source = "git+https://github.com/zkxs/sqlx.git?branch=libsqlite3-0.39-3.54#ae659a0ca4e5e6708e589abc216f734deddb8e29"
+version = "0.9.1"
+source = "git+https://github.com/zkxs/sqlx.git?branch=libsqlite3-0.40-3.54#af2b683a30e0612656f3ccbf04aa05851586202d"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2260,8 +2254,8 @@ dependencies = [
 
 [[package]]
 name = "sqlx-macros-core"
-version = "0.9.0"
-source = "git+https://github.com/zkxs/sqlx.git?branch=libsqlite3-0.39-3.54#ae659a0ca4e5e6708e589abc216f734deddb8e29"
+version = "0.9.1"
+source = "git+https://github.com/zkxs/sqlx.git?branch=libsqlite3-0.40-3.54#af2b683a30e0612656f3ccbf04aa05851586202d"
 dependencies = [
  "cfg-if",
  "dotenvy",
@@ -2283,8 +2277,8 @@ dependencies = [
 
 [[package]]
 name = "sqlx-mysql"
-version = "0.9.0"
-source = "git+https://github.com/zkxs/sqlx.git?branch=libsqlite3-0.39-3.54#ae659a0ca4e5e6708e589abc216f734deddb8e29"
+version = "0.9.1"
+source = "git+https://github.com/zkxs/sqlx.git?branch=libsqlite3-0.40-3.54#af2b683a30e0612656f3ccbf04aa05851586202d"
 dependencies = [
  "bitflags",
  "byteorder",
@@ -2307,8 +2301,8 @@ dependencies = [
 
 [[package]]
 name = "sqlx-postgres"
-version = "0.9.0"
-source = "git+https://github.com/zkxs/sqlx.git?branch=libsqlite3-0.39-3.54#ae659a0ca4e5e6708e589abc216f734deddb8e29"
+version = "0.9.1"
+source = "git+https://github.com/zkxs/sqlx.git?branch=libsqlite3-0.40-3.54#af2b683a30e0612656f3ccbf04aa05851586202d"
 dependencies = [
  "atoi",
  "base64 0.22.1",
@@ -2340,8 +2334,8 @@ dependencies = [
 
 [[package]]
 name = "sqlx-sqlite"
-version = "0.9.0"
-source = "git+https://github.com/zkxs/sqlx.git?branch=libsqlite3-0.39-3.54#ae659a0ca4e5e6708e589abc216f734deddb8e29"
+version = "0.9.1"
+source = "git+https://github.com/zkxs/sqlx.git?branch=libsqlite3-0.40-3.54#af2b683a30e0612656f3ccbf04aa05851586202d"
 dependencies = [
  "atoi",
  "flume",
