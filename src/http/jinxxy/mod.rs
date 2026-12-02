@@ -354,8 +354,8 @@ pub async fn create_discount_code(api_key: &str, discount_code: CreateDiscountCo
     if response.status().is_success() {
         Ok(true)
     } else {
-        debug!("could not look up user-provided license id");
-        // jinxxy API really doesn't expect you to pass invalid license IDs, so we have to do some convoluted bullshit here to figure out what exactly went wrong
+        debug!("could not create discount code {:?}", discount_code);
+        // try to detect if we're creating an already-existing discount code
         let error = JinxxyError::from_response(ENDPOINT, response).await;
         if error.is_http_code(400) || error.is_http_code(404) {
             Ok(false)
