@@ -1460,7 +1460,7 @@ pub(in crate::bot) async fn enable_gumroad_transfer(
             {
                 Some(api_key) => {
                     let jinxxy_user = jinxxy::get_own_user(&api_key).await?;
-                    !jinxxy_user.has_scope_discount_codes_write()
+                    !jinxxy_user.has_scope_discount_codes_write() || !jinxxy_user.has_scope_discount_codes_read()
                 }
                 None => true,
             };
@@ -1483,7 +1483,7 @@ pub(in crate::bot) async fn enable_gumroad_transfer(
         if any_api_key_issue {
             let embed = CreateEmbed::default()
                 .title("Jinxxy API Key Issue Detected")
-                .description("Your Jinxxy API key appears to be misconfigured. Please ensure it has the `discount_codes_write` scope.")
+                .description("Your Jinxxy API key appears to be misconfigured. Please ensure it has the `discount_codes_write` and `discount_codes_read` scopes.")
                 .color(Colour::ORANGE);
             reply.embed(embed)
         } else {

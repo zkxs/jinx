@@ -58,7 +58,7 @@ Next, we'll create a Jinxxy API key for the bot.
 
 1. Go to [Jinxxy's API Keys page](https://dashboard.jinxxy.com/api-keys)
 2. create a new API key
-3. Grant access to `products_read`, `discount_codes_write`, `licenses_read`, and `licenses_write`. See
+3. Grant access to `products_read`, `licenses_read`, and `licenses_write`. See
    [explanation of permissions](docs/permissions-used.md) to learn why we need these.
 4. Uncheck the expiration checkbox.
 5. Save changes and make note of the API key: we'll need it shortly.

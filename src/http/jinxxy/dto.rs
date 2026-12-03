@@ -144,10 +144,10 @@ impl AuthUser {
         self.scopes.contains("products_read")
     }
 
-    // /// Check if this API key has the `discount_codes_read` scope
-    // fn has_scope_discount_codes_read(&self) -> bool {
-    //     self.scopes.contains("discount_codes_read")
-    // }
+    /// Check if this API key has the `discount_codes_read` scope
+    pub fn has_scope_discount_codes_read(&self) -> bool {
+        self.scopes.contains("discount_codes_read")
+    }
 
     /// Check if this API key has the `discount_codes_write` scope
     pub fn has_scope_discount_codes_write(&self) -> bool {
@@ -351,7 +351,9 @@ impl CreateLicenseActivation {
 pub struct CreateDiscountCode {
     /// Discount amount (cents for FIXED_AMOUNT, percentage for PERCENTAGE). Min: 1
     amount: i64,
-    /// The discount code customers will enter. min length: 1
+    /// The discount code customers will enter. min length: 1, max length: 40.
+    ///
+    /// Note the max length of 40 is undocumented and the API will 500 if exceeded.
     code: String,
     /// Display name for the discount. min length: 1
     name: String,

@@ -8,7 +8,7 @@ Jinx can automatically grant a code to redeem a Jinxxy product when a customer p
 
 To set up license transfers in Jinx, the store owner must take the following steps:
 
-1. Ensure that Jinx's [API key](https://dashboard.jinxxy.com/api-keys) has the `discount_codes_write` permission. Jinx did not originally need this, so existing API keys may be missing it.
+1. Ensure that Jinx's [API key](https://dashboard.jinxxy.com/api-keys) has the `discount_codes_write` and `discount_codes_read` permissions. Jinx did not normally need these, so your API key may be missing them. The form should look like this: ![API Key creation](images/create_api_key_all_scopes.png)
 2. Ensure your product on Gumroad has license keys enabled. You can enable them retroactively for an existing product. See the Gumroad docs on [setting up a product with license keys](https://gumroad.com/help/article/76-license-keys#Setting-up-a-product-with-license-keys-CG7_h).
 3. Find your Gumroad product_id. This is the unique ID of the product, shown in the License key block on your product's content page while editing. Product IDs should look like: `SDGgCnivv6gTTHfVRfUBxQ==`
 4. Use Jinx's `/enable_gumroad_transfer <gumroad_product_id> <jinxxy_product>` command to create a transfer link between the Gumroad product and its corresponding Jinxxy product.

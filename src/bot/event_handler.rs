@@ -749,7 +749,11 @@ async fn handle_gumroad_migration(
                                 jinxxy_user_id, gumroad_product_id
                             );
 
-                            let jinxxy_discount_code = format!("gumroad_{gumroad_license_key}");
+                            let jinxxy_discount_code = format!("GR_{gumroad_license_key}");
+                            if jinxxy_discount_code.len() > 40 {
+                                warn!("jinxxy_discount_code.len() > 40: this may cause a 500 from the Jinxxy API");
+                            }
+
                             let discount_name = format!(
                                 "Jinx transfer code for Discord user {}",
                                 modal_interaction.user.id.get()
