@@ -10,6 +10,9 @@ use std::sync::atomic::AtomicBool;
 use tracing::info;
 use tracing_subscriber::EnvFilter;
 
+#[cfg(not(target_env = "msvc"))]
+use tikv_jemallocator::Jemalloc;
+
 mod bot;
 mod cli_args;
 mod db;
@@ -35,6 +38,10 @@ const DB_OPEN_ERROR_MESSAGE: &str = "Failed to open jinx2.sqlite";
 const DB_READ_ERROR_MESSAGE: &str = "Failed to read from database";
 const DB_WRITE_ERROR_MESSAGE: &str = "Failed to write to database";
 const DISCORD_ID_PARSE_ERROR_MESSAGE: &str = "Failed to parse Discord ID";
+
+#[cfg(not(target_env = "msvc"))]
+#[global_allocator]
+static GLOBAL: Jemalloc = Jemalloc;
 
 /// If we should restart the bot on shutdown
 static SHOULD_RESTART: AtomicBool = AtomicBool::new(false);
